@@ -156,21 +156,6 @@ html, body, .stApp, [data-testid="stMarkdownContainer"], input, textarea {
     background-color: #F5F8FC;
 }
 
-/* ===== KUNCI 1 HALAMAN: tidak bisa scroll ke samping maupun ke bawah ===== */
-html, body {
-    overflow: hidden !important;
-    height: 100vh;
-    max-width: 100vw;
-}
-.stApp,
-[data-testid="stAppViewContainer"],
-[data-testid="stMain"],
-section.main {
-    overflow: hidden !important;
-    max-width: 100vw;
-    height: 100vh;
-}
-
 #MainMenu, footer, .stAppDeployButton {display: none !important;}
 header[data-testid="stHeader"] {background: transparent;}
 
