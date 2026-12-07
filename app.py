@@ -383,15 +383,12 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 }
 
 /* ================= PENJELASAN PROFIL KLASTER ================= */
-/* Tinggi minimal (bukan tetap) supaya saat browser di-zoom isinya
-   memanjang ke bawah dan tidak menimpa judul kartu. */
 .prof-wrap {
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 9px;
     padding-right: 6px;
-    box-sizing: border-box;
 }
 .prof-note {
     font-size: 0.78rem;
@@ -1281,9 +1278,7 @@ with col_radar:
 
         fig_radar.update_layout(
             height=TINGGI_BAWAH,
-            # Margin kiri-kanan dibuat lebih lebar supaya label
-            # "Pertumbuhan Ekonomi" tidak terpotong saat browser di-zoom.
-            margin=dict(l=120, r=120, t=25, b=30),
+            margin=dict(l=85, r=85, t=25, b=30),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
             font=dict(family=FONT, size=12, color="#334155"),
@@ -1345,10 +1340,8 @@ with col_radar:
                     baris_profil[indikator].astype(float)
                 ))
 
-        # min-height (bukan height): kalau isi lebih panjang karena browser
-        # di-zoom, panel ikut memanjang ke bawah dan tidak menimpa judul.
         html_profil = (
-            f'<div class="prof-wrap" style="min-height:{TINGGI_BAWAH - 25}px;">'
+            f'<div class="prof-wrap" style="height:{TINGGI_BAWAH - 25}px;">'
             '<div class="prof-note">Dibandingkan rata-rata seluruh '
             'kabupaten 3T</div>'
         )
