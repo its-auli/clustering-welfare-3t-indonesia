@@ -17,12 +17,12 @@ st.set_page_config(
 )
 
 # =========================================================
-# KONSTANTA TAMPILAN (ubah di sini kalau ingin menyesuaikan)
+# KONSTANTA TAMPILAN
 # =========================================================
 
 FONT = "Plus Jakarta Sans, Arial, sans-serif"
 
-# Tinggi komponen (px). Kalau layar kamu masih terpotong di bawah, kecilkan
+# Tinggi komponen (px). 
 # angkanya; kalau masih banyak ruang kosong di bawah, besarkan.
 TINGGI_PETA = 345      # peta (baris pertama, lebar penuh)
 TINGGI_BAWAH = 285     # pie dan radar (baris kedua)
@@ -35,7 +35,6 @@ AMBANG_OUTLIER = 1.5
 MAKS_INDIKATOR_POPUP = 3   # paling banyak berapa indikator yang ditampilkan
 
 # Nama indikator yang tampil di pop-up & penjelasan: (label, satuan)
-# Ubah di sini kalau ingin menyesuaikan nama atau satuannya.
 LABEL_INDIKATOR = {
     "AHH": ("AHH", "Tahun"),
     "AMH": ("AMH", "%"),
@@ -65,7 +64,6 @@ BADGE = {
 
 # Silhouette Score tiap metode (ditampilkan 4 angka di belakang koma).
 # Untuk GMM, angka diambil dari GMM Optimal (K=2, Diag, reg=0.001).
-# Ubah di sini kalau angkanya diperbarui.
 SILHOUETTE = {
     "K-Means": (0.3222, "Evaluasi model"),
     "DBSCAN": (0.3132, "Non-noise"),
@@ -73,8 +71,6 @@ SILHOUETTE = {
 }
 
 # Keterangan tiap klaster, ditampilkan di samping label legenda peta,
-# misalnya: "Klaster 0 (Wilayah dengan Kondisi Sosial Ekonomi ...)".
-# Nama klaster aslinya (Klaster 0, Klaster 1, dst.) tidak diubah.
 KETERANGAN_KLASTER = {
     "K-Means": {
         "Klaster 0": "Wilayah dengan Kondisi Sosial Ekonomi Relatif Lebih Baik",
@@ -479,9 +475,6 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 # =========================================================
 
 def _samakan_nama_kolom(df):
-    """File data terbaru memakai kolom 'Provinsi' & 'Kabupaten' (huruf besar).
-    Bagian kode lain memakai 'provinsi' & 'kabupaten', jadi disamakan di sini
-    supaya kode lainnya tidak perlu diubah."""
     return df.rename(columns={"Provinsi": "provinsi", "Kabupaten": "kabupaten"})
 
 
@@ -610,7 +603,7 @@ st.sidebar.markdown(
 )
 
 # =========================================================
-# JUDUL + KPI (satu blok HTML supaya tidak saling menimpa)
+# JUDUL + KPI
 # =========================================================
 
 if df_tampil.empty:
